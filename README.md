@@ -6,15 +6,15 @@
 
 ## About
 
-  xray-qbrute 是帮助你计算 [Xray-core](https://github.com/XTLS/Xray-core) [Telegram](https://t.me/projectXray) 入群问题的工具
+xray-qbrute 是帮助你计算 [Xray-core](https://github.com/XTLS/Xray-core) [Telegram](https://t.me/projectXray) 入群问题的工具
 
-  开发思路可参见 [讨论过程](https://github.com/XTLS/Xray-core/discussions/6451)
+开发思路可参见 [讨论过程](https://github.com/XTLS/Xray-core/discussions/6451)
 
-  若 [Xray-core](https://github.com/XTLS/Xray-core) [Telegram](https://t.me/projectXray) 更换题目, 不保证继续维护; 截至 26/10/26 可用
+若 [Xray-core](https://github.com/XTLS/Xray-core) [Telegram](https://t.me/projectXray) 更换题目, 不保证继续维护; 截至 26/10/26 可用
 
-## WASM
+## WASM(Pages)
 
-  [GitHub Pages](https://xray-qbrute.0wo.cc)
+[Pages](https://xray-qbrute.me0wo.cc)
 
 ## Thanks
 
@@ -22,7 +22,7 @@
 - [@bytecategory](https://github.com/bytecategory) 的 [𝔠𝔯𝔭𝔱𝔬𝔭𝔢𝔯𝔰𝔢𝔰](http://bytecategory.com:3000/) 与其提供的思路
 - [@CptTZ](https://github.com/CptTZ) 提供的 [CUDA](https://github.com/CptTZ/random/tree/main/2026/xray-group-question) 思路
 
-## Contribution
+### Contribution
 
 - [@XiaoQing235](https://github.com/XiaoQing235) 贡献的 wgpu & avx2 硬件加速 [#1](https://github.com/Sn0wo2/xray-qbrute/pull/1) [#3](https://github.com/Sn0wo2/xray-qbrute/pull/3)
 - [@Terminal-Void](https://github.com/Terminal-Void) 贡献的 macOS Metal 管线硬件加速支持 [#2](https://github.com/Sn0wo2/xray-qbrute/pull/2)
