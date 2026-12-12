@@ -32,22 +32,22 @@
     "ci": "bun run lint && bun run check && bun run build && bun run security"
   },
   "dependencies": {
-    "@fontsource-variable/noto-sans-mono": "^5.3.0",
-    "@fontsource-variable/noto-sans-sc": "^5.3.1",
-    "@lucide/vue": "^1.70.0",
-    "@teal-ink/vue": "^0.1.1",
-    "@vueuse/core": "^15.0.0",
+    "@fontsource-variable/noto-sans-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@lucide/vue": "^1.91.0",
+    "@teal-ink/vue": "^0.2.0",
+    "@vueuse/core": "^15.1.0",
     "coi-serviceworker": "^0.1.7",
-    "vue": "^3.5.44"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.5",
-    "@types/node": "^24",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
     "esbuild": "^0.28.2",
-    "sass": "^1.106.1",
-    "typescript": "~6.0.3",
-    "vite": "^8.3.5",
-    "vue-tsc": "^3.3.13"
+    "sass": "^1.109.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.2",
+    "vue-tsc": "^3.4.1"
   }
 }
