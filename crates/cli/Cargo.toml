@@ -21,7 +21,7 @@ num-format.workspace = true
 hex.workspace = true
 uuid.workspace = true
 rayon.workspace = true
-ctrlc = "3.5.2"
+ctrlc = "3.5.4"
 
 [build-dependencies]
 acta-build.workspace = true

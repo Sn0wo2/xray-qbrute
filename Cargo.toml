@@ -163,29 +163,29 @@ broken_intra_doc_links = "deny"
 unescaped_backticks = "warn"
 
 [workspace.dependencies]
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 thiserror = "2.0.21"
-acta = { version = "0.8.4", default-features = false }
-acta-build = "0.8.4"
-tracing = "0.1.43"
-tracing-subscriber = { version = "0.3.21", features = ["env-filter"] }
+acta = { version = "0.9.1", default-features = false }
+acta-build = "0.9.1"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 bytemuck = { version = "1.25.2", features = ["derive"] }
 rayon = "1.12.0"
-wgpu = { version = "30.0.1", default-features = false }
-pollster = "1.0.1"
-clap = { version = "4.6.7", features = ["derive"] }
+wgpu = { version = "31.0.1", default-features = false }
+pollster = "1.0.3"
+clap = { version = "4.6.10", features = ["derive"] }
 indicatif = "0.18.6"
 num-format = "0.4.4"
 hex = "0.4.3"
-uuid = { version = "1.29.1", default-features = false, features = ["std"] }
+uuid = { version = "1.29.3", default-features = false, features = ["std"] }
 criterion = "0.8.2"
 wasm-bindgen = "=0.2.127"
 console_error_panic_hook = "0.1.7"
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde-wasm-bindgen = "0.6.5"
-js-sys = "0.3.104"
-web-sys = { version = "0.3.104", default-features = false }
-wasm-bindgen-futures = "0.4.77"
+js-sys = "0.3.107"
+web-sys = { version = "0.3.107", default-features = false }
+wasm-bindgen-futures = "0.4.80"
 futures-channel = "0.3.34"
 wasm-bindgen-rayon = { version = "1.3.0", features = ["no-bundler"] }
 cudarc = { version = "0.19", default-features = false, features = ["driver", "nvrtc", "dynamic-loading", "cuda-13030"] }
