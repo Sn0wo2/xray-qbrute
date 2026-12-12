@@ -44,24 +44,28 @@ jobs:
       - name: Install wasm-bindgen
         run: cargo install wasm-bindgen-cli --version 0.2.127 --locked
 
-      - name: Build wasm packages
-        run: node scripts/build.ts wasm
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: Frontend/package.json
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - name: Build wasm packages
+        run: bun scripts/build.ts wasm
+
+      - name: Cache Bun packages
+        uses: actions/cache@v6
         with:
-          node-version: 24
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Frontend/package.json', 'Frontend/bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install dependencies
         working-directory: Frontend
         run: bun install --frozen-lockfile
 
       - name: Build
-        run: node scripts/build.ts frontend
+        run: bun scripts/build.ts frontend
 
       - name: Deploy
         id: deploy
