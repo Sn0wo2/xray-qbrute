@@ -179,7 +179,7 @@ num-format = "0.4.4"
 hex = "0.4.3"
 uuid = { version = "1.29.3", default-features = false, features = ["std"] }
 criterion = "0.8.2"
-wasm-bindgen = "=0.2.127"
+wasm-bindgen = "=0.2.130"
 console_error_panic_hook = "0.1.7"
 serde = { version = "1.0.230", features = ["derive"] }
 serde-wasm-bindgen = "0.6.5"
