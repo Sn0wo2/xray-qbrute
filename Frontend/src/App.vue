@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, Check, Circle, Copy, Flag, LoaderCircle, Play, Square, TriangleAlert } from "@lucide/vue"
+import { Ban, Check, Circle, Copy, Flag, LoaderCircle, Play, Square, Star, TriangleAlert } from "@lucide/vue"
 import {
   dateEnUS,
   enUS,
@@ -177,7 +177,7 @@ function onSubmit() {
     <div class="app-layout">
       <header class="app-header">
         <div>
-          <h1 class="app-title">xray-qbrute</h1>
+          <h1>xray<span>-</span>qbrute</h1>
           <NText depth="3" tag="p" class="app-subtitle">
             Brute-force Xray-core Telegram group question 26/7/14
           </NText>
@@ -189,12 +189,12 @@ function onSubmit() {
         />
       </header>
 
-      <main class="app-main">
+      <main>
         <form ref="formElement" @submit.prevent="onSubmit">
-          <TiCard class="reveal">
+          <TiCard>
             <template #header>
               <span class="section-overline">01 / input</span>
-              <div class="section-title">Configuration</div>
+              <h2>Configuration</h2>
             </template>
 
             <NGrid cols="1 s:2" :x-gap="20" :y-gap="20" responsive="screen" item-responsive>
@@ -298,7 +298,7 @@ function onSubmit() {
           </TiCard>
         </form>
 
-        <TiCard class="reveal">
+        <TiCard>
           <template #header>
             <span class="section-overline">02 / execution</span>
             <NTag :type="STATE_META[state].type" size="small" round>
@@ -354,26 +354,26 @@ function onSubmit() {
           </NFlex>
         </TiCard>
 
-        <TiCard class="reveal">
+        <TiCard>
           <template #header>
             <span class="section-overline">03 / result</span>
-            <div class="section-title">
+            <h2>
               <template v-if="result">Match found</template>
               <template v-else-if="state === 'stopped'">Search stopped</template>
               <template v-else-if="state === 'exhausted'">Range exhausted</template>
               <template v-else>No result yet</template>
-            </div>
+            </h2>
           </template>
 
           <NFlex v-if="result" vertical :size="16">
             <div>
               <NText depth="3" size="small" tag="div">UUID</NText>
-              <div class="mono uuid-break">{{ result.uuid }}</div>
+              <div class="mono">{{ result.uuid }}</div>
             </div>
             <div>
               <NText depth="3" size="small" tag="div">Answer</NText>
               <NFlex align="center" :size="8">
-                <code class="answer-code">/answer {{ result.uuid }}</code>
+                <code>/answer {{ result.uuid }}</code>
                 <TiButton
                   variant="text"
                   size="small"
@@ -407,21 +407,20 @@ function onSubmit() {
 
       <footer class="app-footer">
         <a href="https://github.com/Sn0wo2/xray-qbrute" target="_blank" rel="noopener noreferrer">
-          <NIcon aria-hidden="true">
+          <NIcon :size="18" aria-hidden="true">
             <svg viewBox="0 0 16 16" fill="currentColor">
               <path
                 d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
               />
             </svg>
           </NIcon>
-          <strong>Star xray-qbrute if helpful~</strong>
+          <Star class="star" :size="16" aria-hidden="true" />on GitHub
         </a>
-        <span aria-hidden="true">|</span>
-        <a href="https://github.com/Sn0wo2/teal-ink-design" target="_blank" rel="noopener noreferrer">
-          <em>Inspired</em> by
+        <a href="https://github.com/Sn0wo2/teal-ink" target="_blank" rel="noopener noreferrer">
+          Designed by
           <img
             class="brand-logo"
-            src="https://raw.githubusercontent.com/Sn0wo2/teal-ink-design/refs/heads/main/examples/showcase/public/brand/logo-horizontal-en.svg"
+            src="https://raw.githubusercontent.com/Sn0wo2/teal-ink/refs/heads/main/examples/showcase/public/brand/logo-horizontal-en.svg"
             alt="Teal Ink"
           />
         </a>
@@ -432,45 +431,68 @@ function onSubmit() {
 
 <style scoped lang="scss">
 .app-layout {
+  --gutter: var(--ti-space-8);
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  color: var(--ti-color-text);
+  overflow-wrap: anywhere;
+}
+
+.app-header, .app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ti-space-4);
+  padding-block: var(--ti-space-6);
 }
 
 .app-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--ti-space-4);
-  padding: var(--ti-space-6) var(--ti-space-8) var(--ti-space-2);
+  border-bottom: 1px solid var(--ti-color-border);
 }
 
-.app-title {
-  font-size: var(--ti-font-size-heading);
-  font-weight: 700;
-  line-height: var(--ti-line-height-heading);
-  letter-spacing: -0.02em;
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font: 400 clamp(2rem, 5vw, var(--ti-font-size-display)) / 1.15 var(--ti-font-serif);
+
+  span {
+    color: var(--ti-color-accent-text);
+  }
 }
 
 .app-subtitle {
   margin-top: var(--ti-space-2);
 }
 
-.app-main {
-  display: flex;
-  flex-direction: column;
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ti-space-6);
-  padding: var(--ti-space-6) var(--ti-space-8);
+  padding-block: var(--ti-space-8);
+
+  > :last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .app-footer {
+  .brand-logo {
+    height: 28px;
+    width: auto;
+  }
+
+  .star {
+    color: #b77b12;
+    fill: #ffcf62;
+  }
+
   margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ti-space-2);
-  padding: var(--ti-space-6) var(--ti-space-8) var(--ti-space-8);
   border-top: 1px solid var(--ti-color-border);
   color: var(--ti-color-text-secondary);
 
@@ -478,88 +500,58 @@ function onSubmit() {
     display: inline-flex;
     align-items: center;
     gap: var(--ti-space-2);
+    min-height: 44px;
     color: inherit;
     text-decoration: none;
-    transition: color var(--ti-motion-duration) var(--ti-motion-easing);
 
-    &:hover {
+    &:hover, &:focus-visible {
       color: var(--ti-color-accent-text);
     }
   }
 
-  .brand-logo {
-    height: 1.2em;
-    width: auto;
-  }
 }
 
 .section-overline {
   display: block;
-  margin-bottom: 0.375rem;
-  color: var(--ti-color-text-secondary);
-  font-size: var(--ti-font-size-caption);
-  font-weight: 500;
+  margin-bottom: var(--ti-space-2);
+  color: var(--ti-color-accent-text);
+  font: 500 var(--ti-font-size-caption) / 1.5 var(--ti-font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.section-title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.field-label {
-  color: var(--ti-color-text);
-  font-size: var(--ti-font-size-label);
-  font-weight: 500;
+h2 {
+  font: 400 var(--ti-font-size-heading) / 1.2 var(--ti-font-serif);
 }
 
 .form-error {
   margin-top: var(--ti-space-4);
 }
 
-.mono {
+.mono, code {
   font-family: var(--ti-font-mono);
   font-size: var(--ti-font-size-body);
 }
 
-.uuid-break {
-  word-break: break-all;
-}
-
-.answer-code {
+code {
   color: var(--ti-color-accent-text);
-  font-family: var(--ti-font-mono);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  animation: pop-in 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+  font-weight: 600;
 }
 
-.reveal {
-  animation: card-in 0.35s ease both;
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 1023px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
+@media (max-width: 720px) {
+  .app-layout {
+    --gutter: var(--ti-space-4);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+
+  main {
+    gap: var(--ti-space-4);
+    padding-block: var(--ti-space-4);
   }
 }
 </style>

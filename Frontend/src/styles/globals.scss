@@ -1,8 +1,14 @@
+html[data-ti-theme] {
+  background: var(--ti-color-canvas);
+  scrollbar-color: var(--ti-color-border) var(--ti-color-canvas);
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.field-label,
 .ti-input__label {
   color: var(--ti-color-text);
   font-size: var(--ti-font-size-label);
